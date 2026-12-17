@@ -1,0 +1,4 @@
+numpy
+pillow
+pillow-heif
+esptool>=5,<6
