@@ -34,9 +34,10 @@ python3 -m venv .venv
 The card shows the same face and gradients twice. One half looks right and the other clearly wrong. The program asks which
 one is right, A or B, remembers it, and draws an example photo. You only need to do this once.
 
-![What the card looks like on a kind A frame (left) and on a kind B frame (right)](card.png)
+![Photos of the card on a kind A frame (left) and on a kind B frame (right)](card.png)
 
-*What to expect: a kind A frame on the left, a kind B frame on the right.*
+*Photos of the card on two frames, in room light: kind A on the left, kind B on the right. On each, the wrong half
+is clearly off.*
 
 **2. Draw a photo of your own:**
 
