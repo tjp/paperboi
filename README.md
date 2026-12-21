@@ -10,6 +10,14 @@ The frame's own software uses its four inks as they are: black, white, yellow an
 pulses after the normal refresh. They move single dots part of the way toward black or white, which gives greys, olives,
 browns, oranges and dark reds: 64 shades in all. A dither search then places the 120,000 dots.
 
+![The same painting on the same frame: left as the frame's own app draws it, right with this program](before_after.jpg)
+
+*The same picture on the same frame, photographed in the same light: left sent from the frame's own app, right drawn
+with this program. Both photos were straightened and white-balanced on the frame's white border; nothing else was changed.
+Painting: Vincent van Gogh, L'Arlésienne (1888–89), The Metropolitan Museum of Art, public domain.*
+
+![The face, larger](before_after_face.jpg)
+
 **Nothing is installed.** The program runs from the frame's memory, draws one picture and is gone. It has no code that
 could write the frame's storage, so your pictures, settings and the original software stay as they are.
 
