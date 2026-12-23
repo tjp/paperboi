@@ -83,6 +83,15 @@ def sign(image):
 
 # ---- the frame
 
+def beep():
+    """A sound when the frame's button is needed (macOS; elsewhere the terminal bell above)."""
+    import subprocess
+    try:
+        subprocess.Popen(["afplay", "-v", "6", "/System/Library/Sounds/Ping.aiff"], stderr=subprocess.DEVNULL)
+    except OSError:
+        pass
+
+
 def find(port=None):
     """Wait for the frame: it sleeps after every picture, and is on USB only while awake."""
     from serial.tools import list_ports
@@ -96,6 +105,7 @@ def find(port=None):
         if time.time() - start >= 20 * reminders:
             print(">>> Still waiting: press the frame's button." if reminders
                   else "\a\n>>> PRESS THE FRAME'S BUTTON NOW <<<", flush=True)
+            beep()
             reminders += 1
         time.sleep(0.1)
         found = look()
