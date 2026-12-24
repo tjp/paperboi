@@ -57,6 +57,30 @@ Preparing takes about 10 seconds, drawing about 30. To see the result on the com
 `show`. You can drag the photo into the terminal window to fill in its name. The picture stays until the frame's button is
 pressed, which restarts the original software.
 
+## More photos
+
+![Seven photos, each next to simulations of the frame showing it in 4 inks and in 64 shades](examples.jpg)
+
+*Left the photo, middle the frame's 4 plain inks, right 64 shades. The middle and right are simulations of a kind A frame,
+not photos of one: they are computed from the measured shades, at the brightness of the real photos above. Both were made
+by this program, in the middle held to the 4 inks, so the only difference is the extra shades (the frame's own app places its
+dots differently). The last row shows the limits: there is no blue or green ink, so a blue sky turns grey. The photos were
+cropped to the frame's shape and not changed otherwise.*
+
+Closer, so that every dot shows:
+
+![Parts of four of the photos, enlarged](zoom.jpg)
+
+*From the top:
+[woman in a red headscarf](https://images.unsplash.com/photo-1782289819142-a4232301521a) (Unsplash, under its license),
+[riveter at Vultee-Nashville, 1943](https://commons.wikimedia.org/wiki/File:Rosie_the_Riveter_%28Vultee%29.jpg) (Alfred T. Palmer, Library of Congress),
+[Irma Lee McElroy painting an airplane wing](https://www.loc.gov/item/2017878261/) (Howard R. Hollem, Library of Congress),
+[Main Reading Room of the Library of Congress](https://commons.wikimedia.org/wiki/File:LOC_Main_Reading_Room_Highsmith.jpg) (Carol M. Highsmith),
+[red fox on Kodiak](https://commons.wikimedia.org/wiki/File:Red_Fox_%2828735336466%29.jpg) (Josh Blouin, U.S. Fish and Wildlife Service),
+[Fuji apples](https://commons.wikimedia.org/wiki/File:Fuji_apple.jpg) (Scott Bauer, USDA Agricultural Research Service),
+[sunset from Bright Angel Trail](https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park,_Sunset_From_Bright_Angel_Trail_3379_-_Flickr_-_Grand_Canyon_NPS.jpg) (Grand Canyon National Park).
+All but the first are in the public domain.*
+
 ## Status
 
 This is a prototype. It has drawn on three frames: two of kind A and one of kind B. On one of them (kind A) that was with
@@ -93,6 +117,7 @@ which ends on a voltage keeps driving the dots, which is why ours all end at zer
 - The dot search is Direct Binary Search, by Mostafa Analoui and Jan Allebach (1992).
 - `firmware/oneshot.img` contains parts of Espressif's ESP-IDF (Apache 2.0).
 - The face on the card is from [Unsplash](https://images.unsplash.com/photo-1595887543484-e4a94a97abf1), under its license.
+- The photos in `examples.jpg` and `zoom.jpg` are not ours; their sources are listed under them.
 
 Everything else here, `example.png` included, is MIT: see [LICENSE](LICENSE). "PicPak" names the device this works with;
 there is no affiliation.
