@@ -67,10 +67,6 @@ by this program, in the middle held to the 4 inks, so the only difference is the
 dots differently). The last row shows the limits: there is no blue or green ink, so a blue sky turns grey. The photos were
 cropped to the frame's shape and not changed otherwise.*
 
-Closer, so that every dot shows:
-
-![Parts of four of the photos, enlarged](zoom.jpg)
-
 *From the top:
 [woman in a red headscarf](https://images.unsplash.com/photo-1782289819142-a4232301521a) (Unsplash, under its license),
 [riveter at Vultee-Nashville, 1943](https://commons.wikimedia.org/wiki/File:Rosie_the_Riveter_%28Vultee%29.jpg) (Alfred T. Palmer, Library of Congress),
@@ -80,6 +76,10 @@ Closer, so that every dot shows:
 [Fuji apples](https://commons.wikimedia.org/wiki/File:Fuji_apple.jpg) (Scott Bauer, USDA Agricultural Research Service),
 [sunset from Bright Angel Trail](https://commons.wikimedia.org/wiki/File:Grand_Canyon_National_Park,_Sunset_From_Bright_Angel_Trail_3379_-_Flickr_-_Grand_Canyon_NPS.jpg) (Grand Canyon National Park).
 All but the first are in the public domain.*
+
+Closer, so that every dot shows:
+
+![Parts of four of the photos, enlarged](zoom.jpg)
 
 ## Status
 
