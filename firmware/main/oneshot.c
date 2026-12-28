@@ -1,8 +1,8 @@
 // Draw ONE color picture on a PicPak from memory, then sleep. Nothing is written to the frame's storage: the program
 // is loaded into RAM over USB (picpak.py), and it is built without any flash driver.
 //
-// The draw: the stock refresh for the four inks, then 20 short passes with pulse tables of our own (pulses.bin). Every
-// pulse is paired with an equal one the other way, so no dot is left with a net charge. How such a table is laid out
+// The draw: the stock refresh for the four inks, then 20 short passes with pulse tables of our own (pulses_A.bin or
+// pulses_B.bin). Every pulse is paired with one the other way, so that a dot's charges cancel. How such a table is laid out
 // and loaded: "E-paper LUT research" by Jonas Niesner, https://github.com/jonasniesner/epaper-lut-research
 //
 // picpak.py fills in the dots and the pulses: it finds JOB by its magic in the built image.

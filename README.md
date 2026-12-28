@@ -98,9 +98,13 @@ degrees warmer than a desk.
 | `encode.py` | photo → dots: fits the photo to the panel's range, decides which shades each dot may take, runs the search |
 | `search.c` | the search: tries changes dot by dot and keeps those that look closer to the photo through a model of the eye |
 | `frames/A.npz`, `B.npz` | what the 64 shades look like on each kind of frame, and how dots shift beside each other |
-| `firmware/` | the program that draws (`main/oneshot.c`), built as `oneshot.img`, and the 20 pulse tables (`pulses.bin`) |
+| `firmware/` | the program that draws (`main/oneshot.c`), built as `oneshot.img`, and the 20 pulse tables of each kind (`pulses_A.bin`, `pulses_B.bin`) |
 
-Every pulse toward one side is paired with an equal one toward the other, so no dot is left with a net charge.
+Every pulse toward one side is paired with one toward the other. On kind A the two are equal, so no dot is left with a net
+charge; on kind B they cancel to within one frame (8 ms) of full drive.
+
+The white ink of kind B darkens faster: with kind A's pulses, its first steps from white are so large that light greys turn
+grainy. So kind B gets gentler pulses, the first two steps of them at about half the voltage.
 
 Before anything is loaded, `picpak.py` checks that the chip is the PicPak's and that the PicPak's own software is on it, and
 asks if it is not. The loaded program then checks the panel's ID and draws nothing on a panel it does not know.

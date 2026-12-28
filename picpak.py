@@ -53,10 +53,10 @@ def read(*path):
         return f.read()
 
 
-def program(dots, draw=True):
-    """The built program with the dots and the pulses filled in."""
+def program(dots, kind="A", draw=True):
+    """The built program with the dots and the kind's pulses filled in."""
     image = bytearray(read("firmware", "oneshot.img"))
-    pulses = read("firmware", "pulses.bin")
+    pulses = read("firmware", f"pulses_{kind}.bin")
     assert image.count(MAGIC) == 1 and len(pulses) <= PULSE_ROOM and len(dots) == DOTS
     at = image.find(MAGIC) + len(MAGIC)
     image[at:at + 4] = bytes([draw, draw, 0, 0])            # draw, sleep afterwards, 2 unused
@@ -135,12 +135,12 @@ def make_sure(esp):
         sys.exit("Stopped. The device was restarted, nothing was changed.")
 
 
-def run(dots, port=None, draw=True):
+def run(dots, port=None, kind="A", draw=True):
     """Load the program into the frame, start it, and follow it to the end."""
     from esptool import cmds
     esp = cmds.detect_chip(find(port))                      # restarts the chip into its loader
     make_sure(esp)
-    cmds.load_ram(esp, program(dots, draw))
+    cmds.load_ram(esp, program(dots, kind, draw))
     if draw:
         print("Drawing. This takes about 30 seconds.", flush=True)
 
@@ -181,7 +181,9 @@ def lines_from(serial, patience=60):
 # ---- the commands
 
 def card(port):
-    """Draw the card, ask which half is right, remember it, draw the example photo."""
+    """Draw the card, ask which half is right, remember it, draw the example photo.
+
+    Both halves of the card were made for kind A's pulses, so it is always drawn with those."""
     run(zlib.decompress(read("card.bin")), port)
     print("\nLook at the card from about an arm's length. "
           "One face looks natural, the other is clearly off.")
@@ -219,7 +221,7 @@ def shades_of(path, kind):
 
 
 def show(path, kind, port):
-    run(dots_of(shades_of(path, kind)), port)
+    run(dots_of(shades_of(path, kind)), port, kind)
     print("Done. The picture stays until the frame's button is pressed.")
 
 
